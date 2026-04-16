@@ -1,0 +1,170 @@
+{
+  "common": {
+    "button": {
+      "sign_in": "Đăng nhập",
+      "sign_up": "Đăng ký",
+      "submit": "Xác nhận",
+      "save": "Lưu",
+      "cancel": "Thoát",
+      "sign_in_with_google": "Đăng nhập với Google",
+      "start_with_think_math": "Bắt đầu với ThinkMath",
+      "back": "Trở lại",
+      "next": "Tiếp theo",
+      "start": "Bắt đầu",
+      "end": "Kết thúc",
+      "submit_test": "Nộp bài"
+    },
+    "text": {
+      "page": "Trang",
+      "round": "Vòng"
+    },
+    "errors": {
+      "500": "Xin lỗi, có gì đó không ổn."
+    },
+    "message": {
+      "success": "Thành công"
+    },
+    "validate": {
+      "required": "Vui lòng không để trống trường này.",
+      "required_uppercase": "Vui lòng nhập ít nhất một chữ in hoa.",
+      "email": "Vui lòng nhập địa chỉ email hợp lệ.",
+      "no_space": "Vui lòng không có khoảng trắng.",
+      "required_lowercase": "Vui lòng nhập ít nhất một chữ thường.",
+      "required_number": "Vui lòng nhập ít nhất một số.",
+      "special_character": "Vui lòng nhập ít nhất một ký tự đặc biệt (ví dụ: @, #, $, %,...).",
+      "max_password": "Vui lòng nhập mật khẩu dưới 32 ký tự.",
+      "min_phone": "Vui lòng nhập số điện thoại có ít nhất 10 ký tự.",
+      "phone": "Vui lòng nhập số điện thoại hợp lệ.",
+      "max_otp": "Vui lòng nhập OTP dưới 6 ký tự.",
+      "confirm_password": "Mật khẩu nhập lại chưa trùng khớp, vui lòng kiểm tra lại."
+    }
+  },
+  "sign_up": {
+    "title": "Đăng ký vào ThinkMath",
+    "label": {
+      "sign_up": "Đăng ký",
+      "email": "Email",
+      "password": "Mật khẩu",
+      "confirm_password": "Nhập lại mật khẩu",
+      "validate_code": "Nhập mã xác thực"
+    },
+    "desc": {
+      "sended_email": "Một email chứa mã xác thực đã được gửi đến email "
+    },
+    "placeholder": {
+      "email": "Nhập email",
+      "password": "Nhập mật khẩu",
+      "confirm_password": "Nhập lại mật khẩu",
+      "validate_code": "Nhập mã"
+    },
+    "modal": {
+      "title": "Thông tin đăng ký tài khoản",
+      "label": {
+        "fullname": "Họ và tên",
+        "username": "Tài khoản",
+        "phone": "Số điện thoại",
+        "dob": "Ngày sinh",
+        "school": "Trường học",
+        "role": "Bạn là",
+        "teacher": "Giáo viên",
+        "student": "Học sinh"
+      },
+      "desc": {
+        "welcome": "Bắt đầu ngay với ThinkMath >",
+        "sign_up_success": "Chúc mừng bạn đã đăng ký tài khoản thành công"
+      }
+    }
+  },
+  "sign_in": {
+    "title": "Đăng nhập vào ThinkMath",
+    "label": {
+      "sign_in": "Đăng nhập",
+      "email": "Email / Tên đăng nhập",
+      "password": "Mật khẩu"
+    },
+    "desc": {
+      "forgot_password": "Quên mật khẩu?"
+    },
+    "place_holder": {
+      "email": "Nhập email hoặc tên đăng nhập",
+      "password": "Nhập mật khẩu"
+    }
+  },
+  "header": {
+    "menu": {
+      "classes": "Lớp học",
+      "challenges": "Thử thách",
+      "contest": "Cuộc thi",
+      "deadline": "Hạn nộp",
+      "ranking": "Xếp hạng",
+      "review": "Ôn tập",
+      "notification": "Thông báo",
+      "profile": "Thông tin cá nhân",
+      "reward": "Phần thưởng",
+      "logout": "Thoát"
+    },
+    "notification": {
+      "title": "Thông báo của tôi",
+      "see_all": "Xem tất cả",
+      "class": "Lớp",
+      "empty": "Không có thông báo nào"
+    }
+  },
+  "footer": {
+    "have_account": "Bạn đã có tài khoản?",
+    "can_sign_in": "hoặc bạn có thể đăng nhập bằng"
+  },
+  "lesson": {
+    "text": {
+      "lesson_unlock": "Chấp nhận thử thách hàng ngày – Khởi động, nâng cao trình độ và thành công!",
+      "my_exercise": "Bài tập của tôi",
+      "video_tutorial": "Video hướng dẫn",
+      "flag": "Gắn cờ",
+      "question": "Câu:",
+      "sentence": "Câu ",
+      "lesson_content": "Nội dung bài học",
+      "time_to_test": "Thời gian làm bài",
+      "are_you_ready": "Bạn đã sẵn sàng bắt đầu tham gia thi chưa?",
+      "confirm_submit": "Bạn có chắc chắn muốn nộp bài không?",
+      "take_the_test": "Làm bài thi"
+    },
+    "button": {
+      "start_exercise": "Làm bài tập"
+    },
+    "place_holder": {
+      "answer_fill": "Nhập đáp án của bạn"
+    }
+  },
+  "participant": {
+    "participant": "Thí sinh",
+    "organizer": "Ban tổ chức",
+    "pending_participant": "Thí sinh chờ duyệt",
+    "rejected_participant": "Thí sinh bị từ chối",
+    "create_contest": "Tạo vòng thi mới",
+    "add_participant": "Thêm thành viên",
+    "list_contest": "Danh sách vòng thi"
+  },
+  "forgot_password": {
+    "title": "Quên mật khẩu",
+    "send_email_note": "Chúng tôi sẽ gửi cho bạn tin nhắn về email của bạn. Vui lòng\nkiểm tra email để thiết lập mật khẩu.",
+    "send_email_button": "Gửi mã về email",
+    "submit_button": "Xác nhận",
+    "change_password": "Đổi mật khẩu",
+    "email_placeholder": "Nhập địa chỉ email của bạn",
+    "password_placeholder": "Mật khẩu",
+    "change_password_note": "Bạn đang đăng nhập từ tài khoản Google\naccount với email "
+  },
+  "home": {
+    "description": "Mô tả"
+  },
+  "notification": {
+    "title": "Thông báo của tôi",
+    "posted_at": "Đăng lúc",
+    "teacher": "Giáo viên",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "session.invalidated.title": "Phiên đăng nhập hết hạn",
+  "session.invalidated.message": "Bạn đã bị đăng xuất vì tài khoản của bạn đã đăng nhập từ một thiết bị khác. Vui lòng đăng nhập lại để tiếp tục.",
+  "session.invalidated.button": "Đăng nhập"
+}

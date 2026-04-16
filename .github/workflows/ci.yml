@@ -1,0 +1,197 @@
+name: CI/CD
+
+on:
+    push:
+        branches: [main]
+        paths-ignore:
+            - README.md
+            - docs/**
+    pull_request:
+        branches: [main]
+        paths-ignore:
+            - README.md
+            - docs/**
+
+permissions:
+    contents: write
+    packages: write
+    issues: write
+    pull-requests: write
+
+jobs:
+    # Job 1: Lint & Type Check
+    lint:
+        runs-on: blacksmith-2vcpu-ubuntu-2404
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v5
+
+            - name: Check for package-lock.json
+              run: |
+                  if [ -f "package-lock.json" ]; then
+                    echo "::error::package-lock.json found. Please use pnpm instead of npm."
+                    exit 1
+                  fi
+                  if [ -f "yarn.lock" ]; then
+                    echo "::error::yarn.lock found. Please use pnpm instead of yarn."
+                    exit 1
+                  fi
+
+            - name: Verify pnpm-lock.yaml exists
+              run: |
+                  if [ ! -f "pnpm-lock.yaml" ]; then
+                    echo "::error::pnpm-lock.yaml not found. Please run 'pnpm install' to generate it."
+                    exit 1
+                  fi
+
+            - name: Install pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  run_install: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+                  cache: pnpm
+
+            - name: Install dependencies
+              run: pnpm install --frozen-lockfile
+
+            - name: Run ESLint
+              run: pnpm eslint
+
+            - name: Run Next.js lint
+              run: pnpm lint
+
+            - name: Run TypeScript type check
+              run: pnpm type-check
+
+    # Job 2: Release (only on push to main)
+    release:
+        runs-on: blacksmith-2vcpu-ubuntu-2404
+        needs: lint
+        if: github.event_name == 'push' && github.actor != 'github-actions[bot]'
+        outputs:
+            version: ${{ steps.semantic.outputs.new_release_version }}
+            released: ${{ steps.semantic.outputs.new_release_published }}
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Setup Node.js
+              uses: actions/setup-node@v4
+              with:
+                  node-version: "22"
+
+            - name: Run semantic-release
+              id: semantic
+              uses: cycjimmy/semantic-release-action@v4
+              with:
+                  semantic_version: 24
+                  extra_plugins: |
+                      @semantic-release/changelog@6
+                      @semantic-release/git@10
+                      @semantic-release/github@11
+                      @semantic-release/commit-analyzer@13
+                      @semantic-release/release-notes-generator@14
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    # Job 3: Build & Deploy Production
+    build-production:
+        runs-on: blacksmith-2vcpu-ubuntu-2404
+        needs: release
+        if: needs.release.outputs.released == 'true'
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v5
+
+            - name: Set image name
+              env:
+                  REPO: ${{ github.repository }}
+              run: |
+                  echo "IMAGE_NAME=$(echo ghcr.io/$REPO | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+
+            - name: Setup Blacksmith Builder
+              uses: useblacksmith/setup-docker-builder@v1
+
+            - name: Login to GHCR
+              uses: docker/login-action@v3
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Build and push Docker image
+              uses: useblacksmith/build-push-action@v2
+              with:
+                  context: .
+                  push: true
+                  platforms: linux/amd64
+                  tags: |
+                      ${{ env.IMAGE_NAME }}:v${{ needs.release.outputs.version }}
+                      ${{ env.IMAGE_NAME }}:latest
+
+            - name: Trigger Coolify webhook
+              env:
+                  COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_WEBHOOK_URL }}
+                  COOLIFY_WEBHOOK_TOKEN: ${{ secrets.COOLIFY_WEBHOOK_TOKEN }}
+                  VERSION: ${{ needs.release.outputs.version }}
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  curl -fsSL -X POST "$COOLIFY_WEBHOOK_URL" \
+                  -H "Authorization: Bearer $COOLIFY_WEBHOOK_TOKEN" \
+                  -H "Content-Type: application/json" \
+                  -d "{\"version\": \"v$VERSION\", \"repository\": \"$REPOSITORY\"}"
+
+    # Job 4: Build & Deploy Preview (PRs only)
+    build-preview:
+        runs-on: blacksmith-2vcpu-ubuntu-2404
+        needs: lint
+        if: github.event_name == 'pull_request'
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v5
+
+            - name: Set image name and version
+              env:
+                  PR_NUMBER: ${{ github.event.pull_request.number }}
+                  REPO: ${{ github.repository }}
+              run: |
+                  echo "IMAGE_NAME=$(echo ghcr.io/$REPO | tr '[:upper:]' '[:lower:]')" >> "$GITHUB_ENV"
+                  echo "VERSION=pr-${PR_NUMBER}-preview" >> "$GITHUB_ENV"
+
+            - name: Setup Blacksmith Builder
+              uses: useblacksmith/setup-docker-builder@v1
+
+            - name: Login to GHCR
+              uses: docker/login-action@v3
+              with:
+                  registry: ghcr.io
+                  username: ${{ github.actor }}
+                  password: ${{ secrets.GITHUB_TOKEN }}
+
+            - name: Build and push Docker image
+              uses: useblacksmith/build-push-action@v2
+              with:
+                  context: .
+                  push: true
+                  platforms: linux/amd64
+                  tags: |
+                      ${{ env.IMAGE_NAME }}:${{ env.VERSION }}
+
+            - name: Trigger Coolify preview webhook
+              env:
+                  COOLIFY_WEBHOOK_URL: ${{ secrets.COOLIFY_PREVIEW_WEBHOOK_URL }}
+                  COOLIFY_WEBHOOK_TOKEN: ${{ secrets.COOLIFY_WEBHOOK_TOKEN }}
+                  VERSION: ${{ env.VERSION }}
+                  REPOSITORY: ${{ github.repository }}
+              run: |
+                  curl -fsSL -X POST "$COOLIFY_WEBHOOK_URL" \
+                  -H "Authorization: Bearer $COOLIFY_WEBHOOK_TOKEN" \
+                  -H "Content-Type: application/json" \
+                  -d "{\"version\": \"$VERSION\", \"repository\": \"$REPOSITORY\"}"

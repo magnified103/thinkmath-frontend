@@ -1,0 +1,24 @@
+name: Cleanup Old Images
+
+on:
+    schedule:
+        # Run weekly on Sunday at midnight UTC
+        - cron: "0 0 * * 0"
+    workflow_dispatch: # Allow manual trigger
+
+jobs:
+    cleanup:
+        runs-on: ubuntu-latest
+        permissions:
+            packages: write
+        steps:
+            - name: Delete old container images
+              uses: snok/container-retention-policy@v3.0.0
+              with:
+                  account: AlgoMasterLLC
+                  token: ${{ secrets.GITHUB_TOKEN }}
+                  image-names: thinkmath-frontend
+                  cut-off: 30d
+                  keep-n-most-recent: 10
+                  tag-selection: both
+                  dry-run: false

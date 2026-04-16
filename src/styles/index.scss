@@ -1,0 +1,21 @@
+@use './__dates_picker';
+@use './__scrollbar';
+
+.katex {
+  overflow-x: auto;
+  padding: 3px 0;
+}
+
+.katex-html {
+  overflow-y: hidden;
+  padding: 3px 0;
+}
+
+.katex-html .base {
+  padding: 4px 0;
+}
+
+.custom-justify {
+  text-align: justify;
+  text-justify: inter-word;
+}

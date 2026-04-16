@@ -1,0 +1,1 @@
+export { getParticipantInContest } from './getParticipantInContest';

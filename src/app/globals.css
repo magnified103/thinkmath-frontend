@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  height: 100vh;
+}
+
+.z-max {
+  z-index: 999;
+}
+
+.__Latex__,
+.__Latex__ * {
+  font-family: 'Mulish', 'Mulish Fallback' !important;
+}
+
+.font-nerko {
+  font-family: var(--font-nerko-one), cursive;
+}
+
+/* Ensure modals work in fullscreen mode */
+:fullscreen .z-\[9999\] {
+  z-index: 2147483647 !important;
+}
+
+:-webkit-full-screen .z-\[9999\] {
+  z-index: 2147483647 !important;
+}
+
+:-moz-full-screen .z-\[9999\] {
+  z-index: 2147483647 !important;
+}
+
+:-ms-fullscreen .z-\[9999\] {
+  z-index: 2147483647 !important;
+}

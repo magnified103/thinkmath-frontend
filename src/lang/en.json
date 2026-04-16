@@ -1,0 +1,170 @@
+{
+  "common": {
+    "button": {
+      "sign_in": "Sign In",
+      "sign_up": "Sign Up",
+      "submit": "Submit",
+      "save": "Save",
+      "cancel": "Cancel",
+      "sign_in_with_google": "Sign in with Google",
+      "start_with_think_math": "Get started with ThinkMath",
+      "back": "Back",
+      "next": "Next",
+      "start": "Start",
+      "end": "End",
+      "submit_test": "Submit"
+    },
+    "text": {
+      "page": "Page",
+      "round": "Round"
+    },
+    "errors": {
+      "500": "Sorry, something went wrong."
+    },
+    "message": {
+      "success": "Successful"
+    },
+    "validate": {
+      "required": "Please do not leave this field empty.",
+      "required_uppercase": "Please enter at least one uppercase letter.",
+      "email": "Please enter a valid email address.",
+      "required_number": "Please enter at least one number.",
+      "no_space": "Please do not use spaces.",
+      "required_lowercase": "Please enter at least one lowercase letter.",
+      "special_character": "Please enter at least one special character (e.g., @, #, $, %, ...).",
+      "max_password": "Please enter a password less than 32 characters.",
+      "min_phone": "Please enter a phone number of at least 10 characters.",
+      "phone": "Please enter a valid phone number.",
+      "max_otp": "Please enter OTP less than 6 characters.",
+      "confirm_password": "The confirmation password does not match. Please check and try again."
+    }
+  },
+  "sign_up": {
+    "title": "Sign up for ThinkMath",
+    "label": {
+      "sign_up": "Sign Up",
+      "email": "Email",
+      "password": "Password",
+      "confirm_password": "Confirm password",
+      "validate_code": "Verification code"
+    },
+    "desc": {
+      "sended_email": "An email containing a verification code has been sent to your email "
+    },
+    "placeholder": {
+      "email": "Enter email",
+      "password": "Enter password",
+      "confirm_password": "Re-enter password",
+      "validate_code": "Enter code"
+    },
+    "modal": {
+      "title": "Account registration information",
+      "label": {
+        "fullname": "Full name",
+        "username": "Username",
+        "phone": "Phone",
+        "dob": "Date of birth",
+        "school": "School",
+        "role": "You are",
+        "teacher": "Teacher",
+        "student": "Pupil"
+      },
+      "desc": {
+        "welcome": "Get started now with ThinkMath >",
+        "sign_up_success": "Congratulations on successfully registering an account."
+      }
+    }
+  },
+  "sign_in": {
+    "title": "Sign In to ThinkMath",
+    "label": {
+      "sign_in": "Sign In",
+      "email": "Email / Username",
+      "password": "Password"
+    },
+    "desc": {
+      "forgot_password": "Forgot password?"
+    },
+    "place_holder": {
+      "email": "Enter email or username",
+      "password": "Enter password"
+    }
+  },
+  "header": {
+    "menu": {
+      "classes": "Classes",
+      "challenges": "Challenges",
+      "contest": "Contest",
+      "deadline": "Deadline",
+      "ranking": "Ranking",
+      "review": "Review",
+      "notification": "Notification",
+      "profile": "Profile",
+      "reward": "Reward",
+      "logout": "Logout"
+    },
+    "notification": {
+      "title": "My notifications",
+      "see_all": "See all",
+      "class": "Class",
+      "empty": "No notifications"
+    }
+  },
+  "footer": {
+    "have_account": "Have an account?",
+    "can_sign_in": "or you can sign in with"
+  },
+  "lesson": {
+    "text": {
+      "lesson_unlock": "Embrace the Daily Challenge – Warm Up, Level Up, and Succeed!",
+      "my_exercise": "My exercise",
+      "video_tutorial": "Video tutorial",
+      "flag": "Flag",
+      "question": "Question: ",
+      "sentence": "Q",
+      "lesson_content": "Lesson content",
+      "time_to_test": "Time to do the test",
+      "are_you_ready": "Are you ready to start taking the test?",
+      "confirm_submit": "Are you sure you want to submit?",
+      "take_the_test": "Take the test"
+    },
+    "button": {
+      "start_exercise": "Start practice"
+    },
+    "place_holder": {
+      "answer_fill": "Fill your answer"
+    }
+  },
+  "participant": {
+    "participant": "Participant",
+    "organizer": "Organizer",
+    "pending_participant": "Pending participant",
+    "rejected_participant": "Rejected participant",
+    "create_contest": "Create contest",
+    "add_participant": "Add participant",
+    "list_contest": "List contest"
+  },
+  "forgot_password": {
+    "title": "Forgot password",
+    "send_email_note": "We will send you a message to your email. Please check your email to set a new password.",
+    "send_email_button": "Send code to email",
+    "submit_button": "Submit",
+    "change_password": "Change password",
+    "email_placeholder": "Enter your email address",
+    "password_placeholder": "Password",
+    "change_password_note": "You are logging in from a Google account\naccount with email "
+  },
+  "home": {
+    "description": "Description"
+  },
+  "notifications": {
+    "title": "My notifications",
+    "posted_at": "Posted at",
+    "teacher": "Teacher",
+    "edit": "Edit",
+    "delete": "Delete"
+  },
+  "session.invalidated.title": "Session Expired",
+  "session.invalidated.message": "You have been logged out because your account was signed in from another device. Please sign in again to continue.",
+  "session.invalidated.button": "Sign In"
+}
